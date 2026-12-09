@@ -143,3 +143,98 @@ def query_documents(request: QueryRequest):
         raise HTTPException(status_code=400, detail=str(error))
     except Exception as error:
         raise HTTPException(status_code=500, detail=f"Error realizando consulta: {str(error)}")
+
+
+from fastapi.responses import HTMLResponse
+
+@app.get("/demo", response_class=HTMLResponse)
+def demo_ui():
+    return """
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Pipeline RAG - Demostración Multi-Proyecto</title>
+      <style>
+        body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 860px; margin: 40px auto; padding: 0 20px; }
+        h1 { color: #38bdf8; font-size: 1.6rem; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+        label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
+        input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; margin-bottom: 14px; box-sizing: border-box; }
+        .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        button { background: #0284c7; color: white; border: none; padding: 12px 20px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; }
+        button:hover { background: #0369a1; }
+        .answer { white-space: pre-wrap; line-height: 1.5; background: #0f172a; padding: 15px; border-radius: 8px; border-left: 4px solid #38bdf8; }
+        .source { background: #0f172a; border: 1px solid #334155; padding: 10px 14px; border-radius: 6px; margin-top: 8px; font-size: 0.88rem; }
+        .badge { display: inline-block; background: #0369a1; color: #e0f2fe; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; margin-right: 6px; }
+      </style>
+    </head>
+    <body>
+      <h1>Motor RAG Multi-Proyecto (Contratos &amp; Talento)</h1>
+      <div class="card">
+        <div class="row">
+          <div>
+            <label>Proyecto (Aislamiento)</label>
+            <select id="project_id">
+              <option value="grupo_9">grupo_9 (QoriTalento)</option>
+              <option value="grupo_2">grupo_2 (Contratos)</option>
+            </select>
+          </div>
+          <div>
+            <label>Tipo de Fuente</label>
+            <select id="source_type">
+              <option value="">Todos</option>
+              <option value="candidate_cv">candidate_cv (CVs)</option>
+              <option value="job_offer">job_offer (Ofertas)</option>
+            </select>
+          </div>
+          <div>
+            <label>ID Postulación (opcional)</label>
+            <input id="applicationId" placeholder="Ej. 605" />
+          </div>
+        </div>
+        <label>Consulta en lenguaje natural</label>
+        <input id="question" value="Resume la experiencia laboral, formacion academica y habilidades del candidato" />
+        <button onclick="consultar()">Consultar Pipeline RAG</button>
+      </div>
+      <div id="resultado" class="card" style="display:none;">
+        <h3>Respuesta Generada</h3>
+        <div id="answer" class="answer"></div>
+        <h3 style="margin-top:18px;">Evidencia y Citas Documentales (<span id="count">0</span>)</h3>
+        <div id="sources"></div>
+      </div>
+      <script>
+        async function consultar() {
+          const payload = {
+            project_id: document.getElementById('project_id').value,
+            question: document.getElementById('question').value,
+            top_k: 3
+          };
+          const st = document.getElementById('source_type').value;
+          const app = document.getElementById('applicationId').value.trim();
+          if (st) payload.source_type = st;
+          if (app) payload.applicationId = app;
+
+          const res = await fetch('/query', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          document.getElementById('resultado').style.display = 'block';
+          document.getElementById('answer').textContent = data.answer;
+          document.getElementById('count').textContent = data.retrieved_chunks;
+          const box = document.getElementById('sources');
+          box.innerHTML = '';
+          (data.sources || []).forEach(s => {
+            box.innerHTML += `<div class="source">
+              <span class="badge">${s.project_id}</span>
+              <span class="badge">${s.source_type}</span>
+              <strong>${s.document}</strong> (Pág. ${s.page} | DocID: ${s.documentId} | AppID: ${s.applicationId ?? 'N/A'} | Similitud: ${s.similarity})
+            </div>`;
+          });
+        }
+      </script>
+    </body>
+    </html>
+    """
