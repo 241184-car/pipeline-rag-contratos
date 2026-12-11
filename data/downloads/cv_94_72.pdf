@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 803 >>
+stream
+BT /F1 10 Tf 44 795 Td 16 TL
+(CURRICULUM VITAE) Tj
+T* (Valeria Paredes) Tj
+T* (postulante01@demo.qoritalento.test) Tj
+T* (Abancay, Apurímac) Tj
+T* (RESUMEN PROFESIONAL) Tj
+T* (Desarrollo interfaces web accesibles y documento componentes para equipos de producto) Tj
+T* (.) Tj
+T* (FORMACION) Tj
+T* (Ingeniería de Sistemas · Universidad Nacional Micaela Bastidas de Apurímac) Tj
+T* () Tj
+T* (EXPERIENCIA) Tj
+T* (Desarrollo frontend con JavaScript y React durante 2 años; implementación de formular) Tj
+T* (ios, consumo de API y pruebas de componentes.) Tj
+T* (HABILIDADES) Tj
+T* (Git) Tj
+T* (Revisión de código) Tj
+T* (Jira) Tj
+T* (Documentación de cambios) Tj
+T* (JavaScript) Tj
+T* (React) Tj
+T* (HTML) Tj
+T* (CSS) Tj
+T* (IDIOMAS) Tj
+T* (Español) Tj
+T* (Inglés intermedio) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000010 00000 n 
+0000000062 00000 n 
+0000000122 00000 n 
+0000000251 00000 n 
+0000000351 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1211
+%%EOF
