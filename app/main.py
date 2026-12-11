@@ -186,6 +186,7 @@ def demo_ui():
               <option value="">Todos</option>
               <option value="candidate_cv">candidate_cv (CVs)</option>
               <option value="job_offer">job_offer (Ofertas)</option>
+                        <option value="contract">contract (Contratos)</option>
             </select>
           </div>
           <div>
