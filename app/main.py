@@ -238,3 +238,19 @@ def demo_ui():
     </body>
     </html>
     """
+
+
+from app.grupo2_client import sync_grupo2
+
+@app.post("/ingest/grupo2")
+def ingest_grupo2():
+    try:
+        store, _ = get_services()
+        stats = sync_grupo2(store)
+        return {
+            "status": "success",
+            "project_id": "grupo_2",
+            **stats,
+        }
+    except Exception as e:
+        raise HTTPException(status_code=502, detail=f"Error sincronizando DocumentaAI (Grupo 2): {str(e)}")
