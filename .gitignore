@@ -1,23 +1,6 @@
-# Python
-__pycache__/
-*.py[cod]
-*.pyo
-
-# Copias de seguridad
-*.backup
-*.backup_*
-
-# Entornos virtuales
-venv/
 .venv/
-env/
-
-# Variables de entorno
+__pycache__/
+*.pyc
 .env
-
-# Base de datos Qdrant
-data/qdrant_storage/
-
-# Archivos temporales
-*.log
-.DS_Store
+secrets.env
+qdrant_storage/

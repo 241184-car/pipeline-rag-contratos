@@ -1,0 +1,29 @@
+[Unit]
+Description=Microservicio Daemon RAG Multi-Proyecto (Grupo 2 Contratos y Grupo 9 Talento)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=carlos
+Group=carlos
+WorkingDirectory=/home/carlos/pipeline-rag-contratos
+EnvironmentFile=-/dev/shm/pipeline-rag/secrets.env
+Environment="PYTHONPATH=/home/carlos/pipeline-rag-contratos"
+
+ExecStart=/home/carlos/pipeline-rag-contratos/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+Restart=always
+RestartSec=3
+StartLimitIntervalSec=0
+
+MemoryHigh=1536M
+MemoryMax=2048M
+CPUQuota=150%
+TasksMax=128
+
+StandardOutput=append:/var/log/pipeline-rag/audit.log
+StandardError=append:/var/log/pipeline-rag/audit.log
+
+[Install]
+WantedBy=multi-user.target
